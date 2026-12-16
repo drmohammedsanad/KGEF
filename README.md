@@ -1,6 +1,6 @@
 # Faithfulness of Linked Open Data explanations
 
-Code for the paper "Faithfulness of Linked Open Data explanations of recommendations" (under review).
+Code for the paper "Faithfulness of knowledge-graph explanations for collaborative filtering: an exact counterfactual test with Wikidata" (under review).
 
 The scripts link MovieLens-1M films to Wikidata, build property-based explanations of ALS and iALS recommendations with three selection rules, and test with exact fold-in (and a full-retraining check) whether removing the cited films changes the recommendation more than removing random liked films.
 
