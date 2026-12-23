@@ -1,4 +1,4 @@
-﻿"""P2 (KBS): are Linked-Open-Data ("semantic") explanations of a collaborative
+"""P2: are Linked-Open-Data ("semantic") explanations of a collaborative
 filtering recommendation faithful to the model they explain?
 
 A semantic explanation for (u, t) names a LOD feature f of t (director, cast
@@ -106,8 +106,9 @@ def main():
     print("items with LOD features:", len(item_feats), "of", sp.n_items, flush=True)
     tusers = eval_users(sp, sp.test, None)
     users = np.random.default_rng(11).choice(tusers, min(a.users, len(tusers)), replace=False)
-    from rsbench.run import parse_seeds
-    for seed in parse_seeds(a.seeds):
+    lo, _, hi = a.seeds.partition("-")
+    seeds = list(range(int(lo), int(hi) + 1)) if hi else [int(x) for x in a.seeds.split(",")]
+    for seed in seeds:
         path = os.path.join(out_dir, f"{a.model}_k{a.k}_l{a.lam:g}_s{seed}.jsonl")
         if os.path.exists(path) and sum(1 for _ in open(path)) >= len(users):
             continue

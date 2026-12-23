@@ -60,7 +60,8 @@ def main():
         liked = items[ratings >= 4]
         cand = defaultdict(list)
         for j in liked:
-            for f in item_feats.get(int(j), set()) & item_feats.get(t, set()):
+            # sorted: set order of strings changes between Python runs (hash seed)
+            for f in sorted(item_feats.get(int(j), set()) & item_feats.get(t, set())):
                 cand[f].append(int(j))
         sizes, drops = [], []
         for f, S in cand.items():
