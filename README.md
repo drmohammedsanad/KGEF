@@ -93,10 +93,9 @@ python -m experiments.p2_retrain_check --model ALS --k 128 --lam 30 --users 25
 
 Verify-then-explain filter on the audit users of seed 0. The script compares user by user
 with the null run above: the exact drops agree to rounding error, and the share of covered
-users that pass is the "Above 95%" column of the grounded-null table. Candidate facts are
-visited in sorted order, so reruns give identical draws. (The null run behind the paper
-visited them in Python's set order, so a rerun gives 11.3% for iALS, as in the paper, and
-7.1% instead of 7.4% for ALS.)
+users that pass is the "Above 95%" column of the grounded-null table (11.3% for iALS,
+7.1% for biased ALS). Candidate facts are visited in sorted order, so reruns give
+identical random draws.
 
 ```
 python -m experiments.p2_filter_check --model iALS --k 128 --lam 100 --alpha 1
